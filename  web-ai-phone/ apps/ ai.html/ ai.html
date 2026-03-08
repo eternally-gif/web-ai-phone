@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Chat</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont;background:#0f0f0f;color:white;margin:0;}
+.chat{max-width:400px;margin:auto;padding:10px;display:flex;flex-direction:column;height:100vh;}
+.messages{flex:1;overflow:auto;padding:10px;}
+.msg{margin:8px 0;padding:10px;border-radius:18px;max-width:70%;}
+.user{background:#007aff;margin-left:auto;}
+.ai{background:#2c2c2e;}
+.inputBox{display:flex;padding:10px;background:#1c1c1e;}
+input{flex:1;padding:10px;border-radius:20px;border:none;outline:none;}
+button{margin-left:8px;padding:10px 16px;border-radius:20px;background:#007aff;color:white;border:none;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="chat">
+  <div class="messages" id="messages"></div>
+  <div class="inputBox">
+    <input id="input" placeholder="Ask AI anything...">
+    <button onclick="send()">Send</button>
+  </div>
+</div>
+
+<!-- 引入 GPT4All.js -->
+<script src="https://cdn.jsdelivr.net/npm/gpt4all/dist/gpt4all.min.js"></script>
+<script>
+let gpt = new GPT4All(); // 初始化本地 AI 模型
+
+async function aiReply(text){
+    // 使用本地模型生成回复
+    let reply = await gpt.generate(text);
+    return reply;
+}
+
+function addMessage(text,type){
+    let div=document.createElement("div");
+    div.className="msg "+type;
+    div.innerText=text;
+    document.getElementById("messages").appendChild(div);
+    document.getElementById("messages").scrollTop=9999;
+}
+
+async function send(){
+    let input=document.getElementById("input");
+    let text=input.value.trim();
+    if(!text) return;
+    addMessage(text,"user");
+    input.value="";
+    addMessage("AI 正在思考...","ai");
+    let reply = await aiReply(text);
+    let msgs = document.getElementById("messages");
+    msgs.lastChild.innerText = reply;
+}
+</script>
+
+</body>
+</html>

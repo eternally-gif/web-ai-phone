@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Web AI Phone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+<!-- 锁屏 -->
+<div class="lockscreen" id="lockscreen">
+<div class="lock-time" id="lock-time"></div>
+<button onclick="unlock()">滑动解锁</button>
+</div>
+
+<!-- 桌面 -->
+<div class="desktop" id="desktop" style="display:none;">
+<div class="app" onclick="openApp('apps/ai.html')"><div class="icon">🤖</div>AI Chat</div>
+<div class="app" onclick="openApp('apps/music.html')"><div class="icon">🎵</div>Music</div>
+<div class="app" onclick="openApp('apps/photos.html')"><div class="icon">🖼</div>Photos</div>
+<div class="app" onclick="openApp('apps/browser.html')"><div class="icon">🌐</div>Browser</div>
+</div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
